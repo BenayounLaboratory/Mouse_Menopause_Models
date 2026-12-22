@@ -1,0 +1,47 @@
+R version 4.1.2 (2021-11-01)
+Platform: x86_64-apple-darwin17.0 (64-bit)
+Running under: macOS 13.7
+
+Matrix products: default
+LAPACK: /Library/Frameworks/R.framework/Versions/4.1/Resources/lib/libRlapack.dylib
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+ [1] stringr_1.4.0               DESeq2_1.34.0               SummarizedExperiment_1.24.0 MatrixGenerics_1.7.0       
+ [5] matrixStats_0.61.0          GenomicRanges_1.46.1        GenomeInfoDb_1.30.1         DOSE_3.20.1                
+ [9] enrichplot_1.14.2           org.Mm.eg.db_3.14.0         AnnotationDbi_1.56.2        IRanges_2.28.0             
+[13] S4Vectors_0.32.3            Biobase_2.54.0              BiocGenerics_0.40.0         clusterProfiler_4.2.2      
+[17] dplyr_1.0.8                 ggplot2_3.4.2               pheatmap_1.0.12             WGCNA_1.73                 
+[21] fastcluster_1.2.6           dynamicTreeCut_1.63-1      
+
+loaded via a namespace (and not attached):
+  [1] shadowtext_0.1.2       backports_1.4.1        Hmisc_4.6-0            fastmatch_1.1-3        systemfonts_1.0.4     
+  [6] plyr_1.8.6             igraph_1.2.11          lazyeval_0.2.2         splines_4.1.2          BiocParallel_1.28.3   
+ [11] digest_0.6.29          foreach_1.5.2          yulab.utils_0.0.4      htmltools_0.5.2        GOSemSim_2.20.0       
+ [16] viridis_0.6.2          GO.db_3.14.0           magrittr_2.0.2         checkmate_2.0.0        memoise_2.0.1         
+ [21] cluster_2.1.3          doParallel_1.0.17      annotate_1.72.0        Biostrings_2.62.0      graphlayouts_0.8.0    
+ [26] jpeg_0.1-9             colorspace_2.0-3       blob_1.2.2             ggrepel_0.9.1          textshaping_0.3.6     
+ [31] xfun_0.30              crayon_1.5.0           RCurl_1.98-1.6         jsonlite_1.8.4         scatterpie_0.1.7      
+ [36] genefilter_1.76.0      impute_1.68.0          survival_3.3-1         iterators_1.0.14       ape_5.6-1             
+ [41] glue_1.6.2             polyclip_1.10-0        gtable_0.3.0           zlibbioc_1.40.0        XVector_0.34.0        
+ [46] DelayedArray_0.20.0    scales_1.2.1           DBI_1.1.2              Rcpp_1.0.8.3           xtable_1.8-4          
+ [51] viridisLite_0.4.0      htmlTable_2.4.0        gridGraphics_0.5-1     tidytree_0.3.9         foreign_0.8-82        
+ [56] bit_4.0.4              preprocessCore_1.56.0  Formula_1.2-4          htmlwidgets_1.5.4      httr_1.4.2            
+ [61] fgsea_1.20.0           RColorBrewer_1.1-2     ellipsis_0.3.2         XML_3.99-0.9           pkgconfig_2.0.3       
+ [66] farver_2.1.0           nnet_7.3-17            locfit_1.5-9.5         ggplotify_0.1.0        tidyselect_1.1.2      
+ [71] labeling_0.4.2         rlang_1.1.0            reshape2_1.4.4         munsell_0.5.0          tools_4.1.2           
+ [76] cachem_1.0.6           downloader_0.4         cli_3.6.3              generics_0.1.2         RSQLite_2.2.10        
+ [81] fastmap_1.1.0          ragg_1.2.5             ggtree_3.2.1           knitr_1.39             bit64_4.0.5           
+ [86] tidygraph_1.2.1        purrr_0.3.4            KEGGREST_1.34.0        ggraph_2.0.5           nlme_3.1-155          
+ [91] aplot_0.1.2            DO.db_2.9              compiler_4.1.2         rstudioapi_0.13        png_0.1-7             
+ [96] treeio_1.18.1          geneplotter_1.72.0     tibble_3.2.1           tweenr_1.0.2           stringi_1.7.6         
+[101] lattice_0.20-45        Matrix_1.5-1           vctrs_0.6.5            pillar_1.10.1          lifecycle_1.0.3       
+[106] data.table_1.14.2      bitops_1.0-7           patchwork_1.1.1        qvalue_2.26.0          R6_2.5.1              
+[111] latticeExtra_0.6-29    gridExtra_2.3          codetools_0.2-18       MASS_7.3-55            assertthat_0.2.1      
+[116] withr_2.5.0            GenomeInfoDbData_1.2.7 parallel_4.1.2         grid_4.1.2             rpart_4.1.16          
+[121] ggfun_0.0.5            tidyr_1.2.0            ggforce_0.3.3          base64enc_0.1-3       
