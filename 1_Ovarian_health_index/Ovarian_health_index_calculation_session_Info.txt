@@ -1,0 +1,98 @@
+R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 26.2
+
+Matrix products: default
+BLAS:   /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] en_US.UTF-8/en_US.UTF-8/en_US.UTF-8/C/en_US.UTF-8/en_US.UTF-8
+
+time zone: America/Los_Angeles
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] beeswarm_0.4.0 ARTool_0.11.1  lares_5.3.2    dplyr_1.1.4    readxl_1.4.3  
+
+loaded via a namespace (and not attached):
+ [1] gtable_0.3.6       ggplot2_4.0.0      lattice_0.22-6     vctrs_0.6.5        tools_4.4.1        generics_0.1.3     sandwich_3.1-1     tibble_3.2.1       fansi_1.0.6        pkgconfig_2.0.3    Matrix_1.7-0       RColorBrewer_1.1-3
+[13] S7_0.2.0           lifecycle_1.0.4    compiler_4.4.1     farver_2.1.2       stringr_1.5.1      codetools_0.2-20   carData_3.0-5      yaml_2.3.10        Formula_1.2-5      pillar_1.9.0       car_3.1-3          nloptr_2.1.1      
+[25] tidyr_1.3.1        MASS_7.3-60.2      rpart_4.1.23       boot_1.3-30        abind_1.4-8        multcomp_1.4-26    nlme_3.1-164       tidyselect_1.2.1   rvest_1.0.4        zip_2.3.1          mvtnorm_1.3-1      stringi_1.8.4     
+[37] purrr_1.0.2        splines_4.4.1      grid_4.4.1         cli_3.6.3          magrittr_2.0.3     patchwork_1.3.0    survival_3.6-4     utf8_1.2.4         TH.data_1.1-2      withr_3.0.2        scales_1.4.0       lubridate_1.9.3   
+[49] estimability_1.5.1 timechange_0.3.0   httr_1.4.7         emmeans_1.10.6     rpart.plot_3.1.3   lme4_1.1-35.5      cellranger_1.1.0   zoo_1.8-12         openxlsx_4.2.8     coda_0.19-4.1      rlang_1.1.4        Rcpp_1.0.13-1     
+[61] xtable_1.8-4       glue_1.8.0         xml2_1.3.8         pROC_1.18.5        rstudioapi_0.16.0  minqa_1.2.8        jsonlite_1.8.9     R6_2.5.1           plyr_1.8.9        
+function (file = NULL, append = FALSE, type = c("output", "message"), 
+    split = FALSE) 
+{
+    type <- match.arg(type)
+    if (type == "message") {
+        if (is.null(file)) 
+            file <- stderr()
+        else if (!inherits(file, "connection") || !isOpen(file)) 
+            stop("'file' must be NULL or an already open connection")
+        if (split) 
+            stop("cannot split the message connection")
+        .Internal(sink(file, FALSE, TRUE, FALSE))
+    }
+    else {
+        closeOnExit <- FALSE
+        if (is.null(file)) 
+            file <- -1L
+        else if (is.character(file)) {
+            file <- file(file, if (append) 
+                "a"
+            else "w")
+            closeOnExit <- TRUE
+        }
+        else if (!inherits(file, "connection")) 
+            stop("'file' must be NULL, a connection or a character string")
+        .Internal(sink(file, closeOnExit, FALSE, split))
+    }
+}
+<bytecode: 0x7cae40d60>
+<environment: namespace:base>
+RStudioGD 
+        2 
+RStudioGD 
+        2 
+RStudioGD 
+        2 
+
+	Wilcoxon rank sum exact test
+
+data:  prop_area_mean by Age
+W = 23, p-value = 0.01905
+alternative hypothesis: true location shift is not equal to 0
+
+[1] 0.01904762
+# A tibble: 10 × 4
+   Mouse_ID  Age   prop_area_mean Group
+   <chr>     <chr>          <dbl> <fct>
+ 1 E2Mice_71 Y             0.0491 Y    
+ 2 E2Mice_79 O             0.106  O    
+ 3 F_20m_946 O             0.0435 O    
+ 4 F_20m_947 O             0.285  O    
+ 5 F_20m_948 O             0.0765 O    
+ 6 F_4m_940  Y             0.0391 Y    
+ 7 F_4m_941  Y             0.0399 Y    
+ 8 F_4m_942  Y             0.0283 Y    
+ 9 F_4m_943  Y             0.0273 Y    
+10 F_4m_944  Y             0.0117 Y    
+[1] 0.01904762
+[1] 0.01904762
+[1] 0.01904762
+RStudioGD 
+        2 
+# A tibble: 6 × 5
+  Mouse_ID        Age_group Genotype prop_area_mean Group 
+  <chr>           <chr>     <chr>             <dbl> <fct> 
+1 Foxl2_NULL_1310 SO        wt               0.0423 SO_wt 
+2 Foxl2_NULL_1312 SO        het              0.380  SO_het
+3 Foxl2_NULL_1326 SO        wt               0.0836 SO_wt 
+4 Foxl2_NULL_1327 SO        het              0.123  SO_het
+5 Foxl2_NULL_1328 SO        het              0.0655 SO_het
+6 Foxl2_NULL_1360 SO        het              0.0838 SO_het
