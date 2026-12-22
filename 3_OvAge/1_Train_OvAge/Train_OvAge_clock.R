@@ -1,8 +1,4 @@
-setwd("/Users/minhookim/Dropbox/Benayoun_lab/Projects/Menopause_model_project/Data/For_Github/3_OvAge/")
 options(stringsAsFactors = F)
-
-# rm(list = ls())
-
 library(dplyr)
 library('beeswarm')
 library('ggplot2')
@@ -26,7 +22,7 @@ library(randomForest)
 # 1. Import data
 #######################################
 
-my.UVA.control.data <- read.table("/Users/minhookim/Dropbox/Benayoun_lab/Projects/Menopause_model_project/Data/For_Github/3_OvAge/Input/UVA_Hormone_data_for_OvAge.txt", header= TRUE, sep = "\t")
+my.UVA.control.data <- read.table("/Users/minhookim/Dropbox/Benayoun_lab/Menopause_model_project/OvAge/2026-02-18_MeMo_combined_hormone_data_for_OvAge_clock_training.txt", header= TRUE, sep = "\t")
 
 my.UVA.control.data <- my.UVA.control.data %>%
   mutate(Model = case_when(
@@ -78,10 +74,10 @@ set.seed(1234567890)
 hormone.train.idx <- createDataPartition(combined.data$Age_weeks, p=0.75, list=FALSE)
 
 hormone.train <- combined.data[hormone.train.idx,]
-dim(hormone.train) # [1] 190  11
+dim(hormone.train) # [1] 212  11
 
 hormone.test <- combined.data[-hormone.train.idx,]
-dim(hormone.test) # [1] 62 11
+dim(hormone.test) # [1] 628 11
 
 hormone.test.data.with.metadata <- combined.controls.with.metadata[combined.controls.with.metadata$Sample_ID %in% hormone.test$Sample_ID,]
 
@@ -111,9 +107,9 @@ oob_rf <- train(
 )
 
 # Extract OOB results
-best_mtry_oob <- oob_rf$bestTune$mtry             # 2
-oob_rmse <- min(oob_rf$results$RMSE)              # 12.30601
-oob_r2 <- max(oob_rf$results$Rsquared)            # 0.6745342
+best_mtry_oob <- oob_rf$bestTune$mtry             # 3
+oob_rmse <- min(oob_rf$results$RMSE)              # 13.13729
+oob_r2 <- max(oob_rf$results$Rsquared)            # 0.6478502
 
 # Plot OOB results
 plot(oob_rf)
